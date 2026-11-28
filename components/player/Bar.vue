@@ -30,6 +30,27 @@
           </div>
         </div>
 
+        <div class="player-volume hide-sm">
+          <button
+            type="button"
+            class="player-btn"
+            :aria-label="state.volume ? 'Выключить звук' : 'Включить звук'"
+            @click="toggleMute"
+          >
+            <PlayerIcon :name="state.volume ? 'volume' : 'mute'" :size="18" />
+          </button>
+          <input
+            type="range"
+            min="0"
+            max="1"
+            step="0.01"
+            aria-label="Громкость"
+            :value="state.volume"
+            :style="{ '--vol': `${state.volume * 100}%` }"
+            @input="setVolume(parseFloat($event.target.value))"
+          />
+        </div>
+
         <div class="player-time">{{ formatTime(state.currentTime) }} / {{ formatTime(state.duration) }}</div>
 
         <div class="player-controls">
@@ -65,7 +86,16 @@
 <script setup>
 import { formatTime, pageSlugOf, isReliefDir } from '~/player/catalog'
 
-const { state, current, toggle, next, prev, seek, stop } = usePlayer()
+const { state, current, toggle, next, prev, seek, stop, setVolume } = usePlayer()
+
+// Mute remembers the level to come back to
+let volumeBeforeMute = 1
+function toggleMute() {
+  if (state.volume) {
+    volumeBeforeMute = state.volume
+    setVolume(0)
+  } else setVolume(volumeBeforeMute || 1)
+}
 const { reliefSite, reliefPath, isReliefRoute } = useRelief()
 const route = useRoute()
 const relief = computed(() => isReliefRoute(route.path))
@@ -220,6 +250,36 @@ watch(
   opacity: 0.65;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
+}
+
+.player-volume {
+  display: flex;
+  align-items: center;
+}
+
+.player-volume input {
+  width: 90px;
+  height: 2px;
+  appearance: none;
+  -webkit-appearance: none;
+  background: linear-gradient(to right, var(--player-fg) var(--vol), rgba(127, 127, 127, 0.4) var(--vol));
+  cursor: pointer;
+}
+
+.player-volume input::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--player-fg);
+}
+
+.player-volume input::-moz-range-thumb {
+  width: 10px;
+  height: 10px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--player-fg);
 }
 
 .player-controls {

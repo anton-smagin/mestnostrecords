@@ -19,6 +19,7 @@ export function createPlayer({ state = emptyState(), audio, onChange } = {}) {
   Object.assign(state, { ...emptyState(), ...state })
   const el = audio || new Audio()
   el.preload = 'metadata'
+  el.volume = state.volume
   const changed = () => onChange && onChange(state)
 
   const current = () => state.queue[state.index] || null

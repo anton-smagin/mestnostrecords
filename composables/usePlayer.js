@@ -6,6 +6,7 @@ import { createCatalog } from '~/player/catalog'
 // app.vue), so music keeps playing while you move between pages.
 
 const STORAGE_KEY = 'mestnost-player'
+const VOLUME_KEY = 'mestnost-player-volume'
 
 const state = reactive({
   queue: [],
@@ -37,6 +38,10 @@ function init() {
   if (player || typeof window === 'undefined') return
   const base = useRuntimeConfig().public.streamBaseUrl
   catalog = createCatalog(base)
+  try {
+    const v = parseFloat(localStorage.getItem(VOLUME_KEY))
+    if (v >= 0 && v <= 1) state.volume = v
+  } catch (e) {}
   player = createPlayer({ state, onChange: save })
   window.addEventListener('pagehide', () => {
     lastSave = 0
@@ -87,6 +92,12 @@ export function usePlayer() {
     next: () => player?.next(),
     prev: () => player?.prev(),
     seek: t => player?.seek(t),
+    setVolume: v => {
+      player?.setVolume(v)
+      try {
+        localStorage.setItem(VOLUME_KEY, String(state.volume))
+      } catch (e) {}
+    },
     stop: () => player?.stop(),
   }
 }
