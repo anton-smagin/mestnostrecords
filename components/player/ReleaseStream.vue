@@ -1,9 +1,13 @@
 <template>
   <ClientOnly>
     <div v-if="release" class="release-stream" :class="{ active: isActive }">
-      <button class="stream-play" type="button" @click="playAll">
-        <PlayerIcon :name="isActive && state.playing ? 'pause' : 'play'" :size="18" />
-        <span>{{ isActive && state.playing ? 'Пауза' : isActive ? 'Продолжить' : 'Слушать' }}</span>
+      <button
+        class="stream-play"
+        type="button"
+        :aria-label="isActive && state.playing ? 'Пауза' : 'Играть'"
+        @click="playAll"
+      >
+        <PlayerIcon :name="isActive && state.playing ? 'pause' : 'play'" :size="22" />
       </button>
       <ol class="stream-tracks">
         <li
@@ -75,16 +79,15 @@ onMounted(async () => {
 .stream-play {
   display: inline-flex;
   align-items: center;
-  gap: 0.6em;
-  padding: 0.5em 1.2em 0.5em 0.9em;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
   margin-bottom: 1em;
   border: 1px solid currentColor;
-  border-radius: 2em;
+  border-radius: 50%;
   background: none;
   color: inherit;
-  font: inherit;
-  letter-spacing: 0.2em;
-  text-transform: lowercase;
   cursor: pointer;
 }
 
