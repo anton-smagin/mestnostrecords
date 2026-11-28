@@ -32,12 +32,6 @@
       <div class="col-md-12">
         <div class="col-md-6 offset-md-2 bandcamp-player">
           <PlayerReleaseStream />
-          <iframe
-            style="border: 0; width: 100%; height: 120px"
-            src="https://bandcamp.com/EmbeddedPlayer/album=2190151488/size=large/bgcol=333333/linkcol=0f91ff/tracklist=false/artwork=small/transparent=true/"
-            seamless
-          >
-          </iframe>
         </div>
         <div class="description text-white mb-5">
           <NuxtImg class="description-photo" src="/static/koma_face.webp" alt="anderdog" format="webp" :quality="85" loading="lazy" />
