@@ -30,6 +30,11 @@ const reliefReleases = [
         link: 'https://mestnost.bandcamp.com/album/relief-xx22',
       },
       {
+        name: 'Apple Music',
+        icon: 'apple',
+        link: 'https://music.apple.com/album/xx22/6825937063',
+      },
+      {
         name: 'Spotify',
         icon: 'spotify',
         link: 'https://open.spotify.com/album/6CPayKL9vywOjDr8UXwGQ2',
