@@ -111,21 +111,50 @@ export function createPlayer({ state = emptyState(), audio, onChange } = {}) {
     Object.assign(state, emptyState(), { volume: state.volume })
     if (typeof navigator !== 'undefined' && navigator.mediaSession) {
       navigator.mediaSession.metadata = null
+      setPlaybackState('none')
     }
     changed()
+  }
+
+  // Tell the OS whether we are playing; otherwise iOS can get out of sync
+  // and a headphone button press turns into play-then-pause
+  function setPlaybackState(value) {
+    if (typeof navigator === 'undefined' || !navigator.mediaSession) return
+    try {
+      navigator.mediaSession.playbackState = value
+    } catch (e) {}
+  }
+
+  function updatePositionState() {
+    if (typeof navigator === 'undefined' || !navigator.mediaSession?.setPositionState) return
+    const duration = el.duration || state.duration
+    if (!isFinite(duration) || duration <= 0) return
+    try {
+      navigator.mediaSession.setPositionState({
+        duration,
+        playbackRate: el.playbackRate || 1,
+        position: Math.min(el.currentTime, duration),
+      })
+    } catch (e) {}
   }
 
   el.addEventListener('playing', () => {
     state.playing = true
     state.loading = false
+    setPlaybackState('playing')
+    updatePositionState()
   })
   el.addEventListener('play', () => {
     state.playing = true
+    setPlaybackState('playing')
   })
   el.addEventListener('pause', () => {
     state.playing = false
+    setPlaybackState('paused')
+    updatePositionState()
     changed()
   })
+  el.addEventListener('seeked', updatePositionState)
   el.addEventListener('waiting', () => {
     state.loading = true
   })
@@ -138,6 +167,7 @@ export function createPlayer({ state = emptyState(), audio, onChange } = {}) {
   })
   el.addEventListener('durationchange', () => {
     if (isFinite(el.duration) && el.duration > 0) state.duration = el.duration
+    updatePositionState()
   })
   el.addEventListener('ended', () => {
     if (state.index < state.queue.length - 1) load(state.index + 1)
@@ -176,8 +206,13 @@ export function createPlayer({ state = emptyState(), audio, onChange } = {}) {
       previoustrack: prev,
       nexttrack: next,
       seekto: d => seek(d.seekTime),
-      seekbackward: d => seek(el.currentTime - (d.seekOffset || 10)),
-      seekforward: d => seek(el.currentTime + (d.seekOffset || 10)),
+    }
+    // No seekbackward/seekforward handlers: iOS would show ±10 s buttons
+    // instead of previous/next track
+    for (const action of ['seekbackward', 'seekforward']) {
+      try {
+        ms.setActionHandler(action, null)
+      } catch (e) {}
     }
     for (const [action, fn] of Object.entries(handlers)) {
       try {
