@@ -29,8 +29,7 @@
     <div class="row mb-5 mt-5">
       <div class="col-md-12">
         <div class="col-md-6 offset-md-2 bandcamp-player">
-          <iframe style="border: 0; width: 100%; height: 120px;" src="https://bandcamp.com/EmbeddedPlayer/album=1958353247/size=large/bgcol=333333/linkcol=0f91ff/tracklist=false/artwork=small/transparent=true/" seamless>
-          </iframe>
+          <PlayerReleaseStream />
         </div>
         <div class="description text-white mb-5">
           <NuxtImg class="description-photo" src="/static/dubree_face.webp" alt="Dubree" loading="lazy" format="webp" :quality="85" />

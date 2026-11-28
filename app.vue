@@ -3,6 +3,9 @@
     <ReliefEeg v-if="isRelief" />
     <Header />
     <NuxtPage />
+    <ClientOnly>
+      <PlayerBar />
+    </ClientOnly>
   </div>
 </template>
 

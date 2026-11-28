@@ -17,6 +17,8 @@ jobs:
       # Pick your own package manager and build script
       - run: npm install
       - run: npx nuxt build --preset github_pages
+        env:
+          STREAM_BASE_URL: ${{ vars.STREAM_BASE_URL }}
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
@@ -54,6 +56,7 @@ jobs:
       - run: npx nuxt build --preset github_pages
         env:
           RELIEF_SITE: "1"
+          STREAM_BASE_URL: ${{ vars.STREAM_BASE_URL }}
       # The build copies public/CNAME (mestnostrecords.com); the cname input
       # below does not replace an existing file, so overwrite it first.
       - run: echo relief.mestnostrecords.com > .output/public/CNAME

@@ -42,6 +42,11 @@
         </iframe>
       </div>
     </div>
+    <div class="row mb-5">
+      <div class="col-md-6 offset-md-2 bandcamp-player">
+        <PlayerReleaseStream />
+      </div>
+    </div>
     <div class="row mb-5 mt-5">
       <div class="col-md-12">
         <div class="description text-white mb-5">
