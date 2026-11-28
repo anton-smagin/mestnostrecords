@@ -198,7 +198,10 @@ export function createPlayer({ state = emptyState(), audio, onChange } = {}) {
     } catch (e) {}
   }
 
-  if (typeof navigator !== 'undefined' && navigator.mediaSession) {
+  // iOS keeps the lock screen buttons reliably only when the handlers are
+  // (re)set once the audio is actually playing, so this runs on every 'playing'
+  function setActionHandlers() {
+    if (typeof navigator === 'undefined' || !navigator.mediaSession) return
     const ms = navigator.mediaSession
     const handlers = {
       play,
@@ -206,13 +209,10 @@ export function createPlayer({ state = emptyState(), audio, onChange } = {}) {
       previoustrack: prev,
       nexttrack: next,
       seekto: d => seek(d.seekTime),
-    }
-    // No seekbackward/seekforward handlers: iOS would show ±10 s buttons
-    // instead of previous/next track
-    for (const action of ['seekbackward', 'seekforward']) {
-      try {
-        ms.setActionHandler(action, null)
-      } catch (e) {}
+      // No ±10 s seeking: with these handlers iOS shows seek buttons
+      // instead of previous/next track
+      seekbackward: null,
+      seekforward: null,
     }
     for (const [action, fn] of Object.entries(handlers)) {
       try {
@@ -220,6 +220,9 @@ export function createPlayer({ state = emptyState(), audio, onChange } = {}) {
       } catch (e) {}
     }
   }
+
+  setActionHandlers()
+  el.addEventListener('playing', setActionHandlers)
 
   return {
     state,
