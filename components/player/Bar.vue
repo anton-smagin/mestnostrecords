@@ -30,7 +30,7 @@
           </div>
         </div>
 
-        <div class="player-volume hide-sm">
+        <div class="player-volume">
           <button
             type="button"
             class="player-btn"
@@ -331,6 +331,18 @@ watch(
   .player-inner {
     gap: 10px;
     padding: 0 10px;
+  }
+
+  .player-volume input {
+    width: 60px;
+  }
+}
+
+/* Volume is hidden on touch screens only (iOS ignores audio.volume and
+   phones have hardware buttons), not in a narrow desktop window */
+@media (hover: none), (pointer: coarse) {
+  .player-volume {
+    display: none;
   }
 }
 

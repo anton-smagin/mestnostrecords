@@ -1,14 +1,6 @@
 <template>
   <ClientOnly>
     <div v-if="release" class="release-stream" :class="{ active: isActive }">
-      <button
-        class="stream-play"
-        type="button"
-        :aria-label="isActive && state.playing ? 'Пауза' : 'Играть'"
-        @click="playAll"
-      >
-        <PlayerIcon :name="isActive && state.playing ? 'pause' : 'play'" :size="22" />
-      </button>
       <ol class="stream-tracks">
         <li
           v-for="(track, i) in release.tracks"
@@ -22,7 +14,10 @@
                 :name="state.loading ? 'loading' : state.playing ? 'pause' : 'play'"
                 :size="14"
               />
-              <template v-else>{{ track.n || i + 1 }}</template>
+              <template v-else>
+                <span class="stream-num">{{ track.n || i + 1 }}</span>
+                <PlayerIcon class="stream-hover-icon" name="play" :size="14" />
+              </template>
             </span>
             <span class="stream-title">
               {{ track.title }}
@@ -48,14 +43,9 @@ const props = defineProps({
 const route = useRoute()
 const dir = computed(() => props.dir || pageStreams[route.path.replace(/\/$/, '').split('/').pop()] || null)
 
-const { state, isReleaseActive, playRelease, getRelease, toggle } = usePlayer()
+const { state, isReleaseActive, playRelease, getRelease } = usePlayer()
 const release = ref(null)
 const isActive = computed(() => dir.value && isReleaseActive(dir.value))
-
-function playAll() {
-  if (isActive.value) toggle()
-  else playRelease(dir.value, 0)
-}
 
 onMounted(async () => {
   if (!dir.value) return
@@ -74,25 +64,6 @@ onMounted(async () => {
   font-family: NotoSans, sans-serif;
   letter-spacing: 0.08em;
   color: #f5fafa;
-}
-
-.stream-play {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 48px;
-  height: 48px;
-  padding: 0;
-  margin-bottom: 1em;
-  border: 1px solid currentColor;
-  border-radius: 50%;
-  background: none;
-  color: inherit;
-  cursor: pointer;
-}
-
-.stream-play:hover {
-  background: rgba(127, 127, 127, 0.18);
 }
 
 .stream-tracks {
@@ -137,6 +108,26 @@ onMounted(async () => {
 
 .stream-n svg {
   vertical-align: -2px;
+}
+
+/* Hovering a track swaps its number for a small play icon (not on touch
+   screens, where a tap would leave it stuck) */
+.stream-hover-icon {
+  display: none;
+}
+
+@media (hover: hover) {
+  .stream-track:hover .stream-num {
+    display: none;
+  }
+
+  .stream-track:hover .stream-hover-icon {
+    display: inline-block;
+  }
+
+  .stream-track:hover .stream-n {
+    opacity: 1;
+  }
 }
 
 .stream-title {
