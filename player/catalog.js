@@ -61,7 +61,10 @@ export function createCatalog(baseUrl) {
 
   function load() {
     if (!manifest) {
-      manifest = fetch(`${base}/manifest.json`)
+      // no-store: the bucket answers with Access-Control-Allow-Origin for the
+      // requesting site but without Vary: Origin, so a copy cached while on
+      // mestnostrecords.com would be refused on relief.mestnostrecords.com
+      manifest = fetch(`${base}/manifest.json`, { cache: 'no-store' })
         .then(r => {
           if (!r.ok) throw new Error(`manifest ${r.status}`)
           return r.json()
