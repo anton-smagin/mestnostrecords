@@ -135,6 +135,23 @@ export default defineNuxtConfig({
     },
   },
 
+  // Dev only: stream through the dev server, so the player also works when the
+  // site is opened from a phone on the local network (the bucket's CORS only
+  // allows the real domains and localhost)
+  $development: {
+    nitro: {
+      devProxy: {
+        '/_stream': {
+          target: 'https://216f0686-71c7-4f83-9e11-7061d29d101d.selstorage.ru',
+          changeOrigin: true,
+        },
+      },
+    },
+    runtimeConfig: {
+      public: { streamBaseUrl: '/_stream' },
+    },
+  },
+
   // Runtime config for environment variables
   runtimeConfig: {
     public: {
