@@ -34,6 +34,7 @@
     </div>
     <div v-if="release.bandcampAlbumId" class="row mb-5 mt-5">
       <div class="col-md-6 offset-md-2 bandcamp-player">
+        <PlayerReleaseStream />
         <iframe
           style="border: 0; width: 100%; height: 120px"
           :src="`https://bandcamp.com/EmbeddedPlayer/album=${release.bandcampAlbumId}/size=large/bgcol=ffffff/linkcol=0687f5/tracklist=false/artwork=small/transparent=true/`"

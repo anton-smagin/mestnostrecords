@@ -1,0 +1,35 @@
+<template>
+  <svg viewBox="0 0 24 24" :width="size" :height="size" aria-hidden="true" fill="currentColor">
+    <path v-if="name === 'play'" d="M7 4.5v15l12.5-7.5z" />
+    <path v-else-if="name === 'pause'" d="M6.5 4.5h4v15h-4zM13.5 4.5h4v15h-4z" />
+    <path v-else-if="name === 'next'" d="M5 5v14l10-7zM16 5h3v14h-3z" />
+    <path v-else-if="name === 'prev'" d="M19 5v14L9 12zM5 5h3v14H5z" />
+    <path
+      v-else-if="name === 'close'"
+      d="M6.4 5 5 6.4 10.6 12 5 17.6 6.4 19l5.6-5.6 5.6 5.6 1.4-1.4-5.6-5.6L19 6.4 17.6 5 12 10.6z"
+    />
+    <g v-else-if="name === 'loading'" class="player-spin">
+      <path d="M12 3a9 9 0 1 0 9 9h-2.2A6.8 6.8 0 1 1 12 5.2z" />
+    </g>
+  </svg>
+</template>
+
+<script setup>
+defineProps({
+  name: { type: String, required: true },
+  size: { type: [Number, String], default: 20 },
+})
+</script>
+
+<style scoped>
+.player-spin {
+  transform-origin: 12px 12px;
+  animation: player-spin 0.9s linear infinite;
+}
+
+@keyframes player-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+</style>

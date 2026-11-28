@@ -30,6 +30,7 @@
     </div>
     <div class="row mb-5 mt-5">
       <div class="col-md-6 offset-md-2 bandcamp-player">
+        <PlayerReleaseStream />
         <iframe
           style="border: 0; width: 100%; height: 120px;"
           src="https://bandcamp.com/EmbeddedPlayer/album=3645788028/size=large/bgcol=333333/linkcol=0f91ff/tracklist=false/artwork=small/transparent=true/"

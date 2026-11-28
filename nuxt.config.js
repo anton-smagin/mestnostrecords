@@ -141,6 +141,8 @@ export default defineNuxtConfig({
       yandexMetrikaId: '73630327',
       siteUrl: 'https://mestnostrecords.com',
       reliefSite,
+      // Selectel bucket with the streamed albums (manifest.json + mp3s)
+      streamBaseUrl: 'https://216f0686-71c7-4f83-9e11-7061d29d101d.selstorage.ru',
     },
   },
 })
