@@ -23,6 +23,11 @@ function generateReleaseRedirects() {
 // under /relief and are left out of production builds until Relief is public.
 const reliefSite = process.env.RELIEF_SITE === '1'
 
+// Bucket with the streamed albums (manifest.json + mp3s). Kept out of git:
+// STREAM_BASE_URL comes from .env locally and from the STREAM_BASE_URL
+// Actions variable in CI (.github/workflows/deploy.yml).
+const streamBaseUrl = process.env.STREAM_BASE_URL || ''
+
 function setupReliefPages(pages, isDev) {
   const isRelief = page => page.path === '/relief' || page.path.startsWith('/relief/')
   let kept = pages
@@ -142,7 +147,7 @@ export default defineNuxtConfig({
     nitro: {
       devProxy: {
         '/_stream': {
-          target: 'https://216f0686-71c7-4f83-9e11-7061d29d101d.selstorage.ru',
+          target: streamBaseUrl,
           changeOrigin: true,
         },
       },
@@ -158,8 +163,7 @@ export default defineNuxtConfig({
       yandexMetrikaId: '73630327',
       siteUrl: 'https://mestnostrecords.com',
       reliefSite,
-      // Selectel bucket with the streamed albums (manifest.json + mp3s)
-      streamBaseUrl: 'https://216f0686-71c7-4f83-9e11-7061d29d101d.selstorage.ru',
+      streamBaseUrl,
     },
   },
 })
