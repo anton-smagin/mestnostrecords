@@ -97,6 +97,7 @@ export default defineNuxtConfig({
     { src: '~/plugins/bootstrap.js', mode: 'client' },
     { src: '~/plugins/font_awesome_icons.js', mode: 'client' },
     { src: '~/plugins/vuetify.js', mode: 'client' },
+    { src: '~/plugins/yandex-metrika.client.js', mode: 'client' },
   ],
 
   // Auto import components: https://nuxt.com/docs/api/configuration/nuxt-config#components
@@ -160,6 +161,8 @@ export default defineNuxtConfig({
   // Runtime config for environment variables
   runtimeConfig: {
     public: {
+      // Same counter for the main site and Relief; to split, use e.g.
+      // reliefSite ? '<relief counter id>' : '73630327'
       yandexMetrikaId: '73630327',
       siteUrl: 'https://mestnostrecords.com',
       reliefSite,

@@ -43,11 +43,46 @@ function init() {
     if (v >= 0 && v <= 1) state.volume = v
   } catch (e) {}
   player = createPlayer({ state, onChange: save })
+  trackListens(player.audio, Number(useRuntimeConfig().public.yandexMetrikaId))
   window.addEventListener('pagehide', () => {
     lastSave = 0
     save({ ...state, playing: false })
   })
   restore()
+}
+
+// Yandex Metrika goals for listens (plugins/yandex-metrika.client.js loads
+// the counter). Each goal carries params (album → "N. Artist — Title"),
+// so the Metrika reports show listens per release and per track:
+// - track_play: a track started playing (once per track load, not on resume)
+// - track_30s: the track played for 30 seconds
+// - track_complete: the track played to the end
+function trackListens(el, ymId) {
+  if (!ymId) return
+  // The track being listened to, captured on 'playing': by the time our
+  // 'ended' listener runs, the player has already moved on to the next one
+  let track = null
+  let src = null
+  let sent = {}
+  const goal = name => {
+    if (!track || sent[name] || typeof window.ym !== 'function') return
+    sent[name] = true
+    const release = track.album || track.releaseId
+    const label = `${track.n ? `${track.n}. ` : ''}${[track.artist, track.title].filter(Boolean).join(' — ')}`
+    window.ym(ymId, 'reachGoal', name, { [name]: { [release]: label } })
+  }
+  el.addEventListener('playing', () => {
+    if (el.currentSrc !== src) {
+      src = el.currentSrc
+      track = state.queue[state.index] || null
+      sent = {}
+    }
+    goal('track_play')
+  })
+  el.addEventListener('timeupdate', () => {
+    if (el.currentSrc === src && el.currentTime >= 30) goal('track_30s')
+  })
+  el.addEventListener('ended', () => goal('track_complete'))
 }
 
 // Show the last track in the bar (paused) after a reload
