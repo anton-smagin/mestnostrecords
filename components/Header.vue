@@ -70,8 +70,8 @@ export default {
 
     // Mestnost and Relief share one menu layout; each links to the other label.
     const mestnostMenu = [
-      { label: 'Местность', to: '/', class: 'cocomat-font' },
-      { label: 'О нас', to: '/about' },
+      { label: 'Главная', to: '/' },
+      { label: 'Местность', mobileLabel: 'О местности', to: '/about', class: 'cocomat-font' },
       { label: 'Слушать', to: '/listen' },
       { label: 'Релизы', to: '/releases' },
       { label: 'Артисты', to: '/artists' },
