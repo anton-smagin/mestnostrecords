@@ -102,8 +102,10 @@ const relief = computed(() => isReliefRoute(route.path))
 
 const progress = computed(() => (state.duration ? (state.currentTime / state.duration) * 100 : 0))
 
-// Release page of the playing track (on the other site it is an external link)
+// Release page of the playing track (on the other site it is an external link);
+// mixes live on the listen page
 const pageLink = computed(() => {
+  if (state.source === 'mixes') return reliefSite ? null : { to: '/listen', external: false }
   const dir = current.value?.releaseId
   const slug = dir && pageSlugOf(dir)
   if (!slug) return null

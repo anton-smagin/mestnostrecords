@@ -70,8 +70,8 @@ export default {
 
     // Mestnost and Relief share one menu layout; each links to the other label.
     const mestnostMenu = [
-      { label: 'Главная', to: '/' },
-      { label: 'Местность', mobileLabel: 'О местности', to: '/about', class: 'cocomat-font' },
+      { label: 'Местность', to: '/', class: 'cocomat-font' },
+      { label: 'Слушать', to: '/listen', class: 'section-link' },
       { label: 'Релизы', to: '/releases' },
       { label: 'Артисты', to: '/artists' },
       { label: 'События', to: '/events' },
@@ -142,6 +142,12 @@ export default {
     justify-content: flex-start;
     gap: 1rem;
     width: 100%;
+  }
+
+  /* Scales with the window so the whole menu stays on one line */
+  #nav .desktop-menu a {
+    font-size: clamp(0.75rem, 1.05vw, 1rem);
+    letter-spacing: 0.2em;
   }
 }
 
@@ -225,6 +231,12 @@ export default {
 /* Link to the sister label (Relief on Mestnost, Mestnost on Relief) */
 .mobile-link.sister-link {
   margin-top: 0.5rem;
+}
+
+/* Stays highlighted on the subpages of its section (/listen/radio) */
+#nav a.section-link.router-link-active,
+.mobile-link.section-link.router-link-active {
+  color: #91a79d;
 }
 
 /* White Relief theme */
