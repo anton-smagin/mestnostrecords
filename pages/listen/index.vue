@@ -72,7 +72,7 @@ onMounted(() => {
 })
 
 const title = 'Слушать — Mestnost Records'
-const description = 'Местность радио: все релизы лейбла вперемешку, и миксы артистов «Местности»'
+const description = 'Радио комната «Местность»'
 useSeoMeta({ title, ogTitle: title, description, ogDescription: description })
 </script>
 
