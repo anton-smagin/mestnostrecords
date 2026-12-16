@@ -6,7 +6,8 @@
         <span class="card-sub">{{ radioTrack ? `${radioTrack.artist} — ${radioTrack.title}` : 'все релизы вперемешку' }}</span>
       </span>
       <span class="card-cover">
-        <PlayerIcon class="radio-shuffle" name="shuffle" size="45%" />
+        <img src="/static/mestnost_logo.webp" alt="" width="561" height="561" />
+        <span class="card-time"><PlayerIcon name="shuffle" :size="18" /></span>
         <span class="card-play"><PlayerIcon :name="radioIcon" :size="26" /></span>
       </span>
     </button>
@@ -22,10 +23,11 @@
     >
       <span class="card-head">
         <span class="card-title">{{ mix.artist }}</span>
-        <span class="card-sub">{{ mix.styles || formatTime(mix.duration) }}</span>
+        <span v-if="mix.styles" class="card-sub">{{ mix.styles }}</span>
       </span>
       <span class="card-cover">
         <img :src="mix.cover" alt="" width="600" height="600" loading="lazy" />
+        <span class="card-time">{{ formatTime(mix.duration) }}</span>
         <span class="card-play"><PlayerIcon :name="isActive(mix) ? activeIcon : 'play'" :size="26" /></span>
       </span>
     </button>
@@ -102,7 +104,10 @@ useSeoMeta({ title, ogTitle: title, description, ogDescription: description })
 }
 
 .card-head {
-  display: block;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  flex: 1;
   width: 100%;
   padding: 0.9rem 1rem;
 }
@@ -142,6 +147,20 @@ useSeoMeta({ title, ogTitle: title, description, ogDescription: description })
   object-fit: cover;
 }
 
+.card-time {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  height: 32px;
+  padding: 0 0.7rem;
+  background: #111;
+  color: #f5fafa;
+  font-size: 0.85rem;
+  font-variant-numeric: tabular-nums;
+}
+
 /* Always visible, so a card reads as something to press */
 .card-play {
   position: absolute;
@@ -163,14 +182,9 @@ useSeoMeta({ title, ogTitle: title, description, ogDescription: description })
   color: #111;
 }
 
-.card.active .card-play {
+.card.active .card-play,
+.radio .card-play {
   background: var(--accent);
-}
-
-.radio .card-play,
-.radio.active .card-play {
-  background: #111;
-  color: #f5fafa;
 }
 
 .card:focus-visible {
@@ -206,6 +220,12 @@ useSeoMeta({ title, ogTitle: title, description, ogDescription: description })
   }
 
   .card-sub {
+    font-size: 0.72rem;
+  }
+
+  .card-time {
+    height: 26px;
+    padding: 0 0.5rem;
     font-size: 0.72rem;
   }
 
