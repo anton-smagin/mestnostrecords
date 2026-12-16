@@ -96,7 +96,7 @@ function toggleMute() {
     setVolume(0)
   } else setVolume(volumeBeforeMute || 1)
 }
-const { reliefSite, reliefPath, isReliefRoute } = useRelief()
+const { reliefSite, isReliefRoute } = useRelief()
 const route = useRoute()
 const relief = computed(() => isReliefRoute(route.path))
 
@@ -109,9 +109,9 @@ const pageLink = computed(() => {
   const dir = current.value?.releaseId
   const slug = dir && pageSlugOf(dir)
   if (!slug) return null
-  if (isReliefDir(dir)) return { to: reliefPath(`/releases/${slug}`), external: false }
-  if (reliefSite) return { to: `https://mestnostrecords.com/releases/${slug}`, external: true }
-  return { to: `/releases/${slug}`, external: false }
+  const path = `/releases/${slug}`
+  if (isReliefDir(dir) === reliefSite) return { to: path, external: false }
+  return { to: `https://${reliefSite ? '' : 'relief.'}mestnostrecords.com${path}`, external: true }
 })
 
 // Click or drag along the progress line
