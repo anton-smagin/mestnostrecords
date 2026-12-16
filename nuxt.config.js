@@ -125,10 +125,7 @@ export default defineNuxtConfig({
   build: {},
 
   // CamelCase → kebab-case redirects generated from release page files
-  // /about moved to the home page
-  routeRules: reliefSite
-    ? {}
-    : { ...generateReleaseRedirects(), '/about': { redirect: '/', prerender: true } },
+  routeRules: reliefSite ? {} : generateReleaseRedirects(),
 
   hooks: {
     'pages:extend'(pages) {

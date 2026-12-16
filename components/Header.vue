@@ -71,6 +71,7 @@ export default {
     // Mestnost and Relief share one menu layout; each links to the other label.
     const mestnostMenu = [
       { label: 'Местность', to: '/', class: 'cocomat-font' },
+      { label: 'О нас', to: '/about' },
       { label: 'Слушать', to: '/listen' },
       { label: 'Релизы', to: '/releases' },
       { label: 'Артисты', to: '/artists' },
@@ -146,8 +147,8 @@ export default {
 
   /* Scales with the window so the whole menu stays on one line */
   #nav .desktop-menu a {
-    font-size: clamp(0.75rem, 1.05vw, 1rem);
-    letter-spacing: 0.2em;
+    font-size: clamp(0.75rem, 1vw, 0.875rem);
+    letter-spacing: 0.06em;
   }
 }
 
@@ -213,8 +214,8 @@ export default {
   text-decoration: none;
   padding: 1rem 0.5rem;
   font-family: NotoSans, sans-serif;
-  font-size: 1.1rem;
-  letter-spacing: 0.15em;
+  font-size: 1rem;
+  letter-spacing: 0.06em;
   transition: all 0.3s ease;
 }
 
