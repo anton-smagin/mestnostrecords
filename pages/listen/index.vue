@@ -3,7 +3,7 @@
     <button type="button" class="card" :class="{ active: radioTrack }" :aria-label="radioLabel" @click="startRadio">
       <span class="card-head">
         <span class="card-title">Местность радио</span>
-        <span class="card-sub">{{ radioTrack ? `${radioTrack.artist} — ${radioTrack.title}` : 'все релизы вперемешку' }}</span>
+        <span v-if="radioTrack" class="card-sub">{{ radioTrack.artist }} — {{ radioTrack.title }}</span>
       </span>
       <span class="card-cover">
         <img src="/static/mestnost_radio.webp" alt="" width="800" height="800" />
@@ -109,6 +109,8 @@ useSeoMeta({ title, ogTitle: title, description, ogDescription: description })
   justify-content: center;
   flex: 1;
   width: 100%;
+  /* Room for two lines, so the card does not jump when the radio starts */
+  min-height: 5.4rem;
   padding: 0.9rem 1rem;
 }
 
@@ -206,6 +208,7 @@ useSeoMeta({ title, ogTitle: title, description, ogDescription: description })
   }
 
   .card-head {
+    min-height: 4.3rem;
     padding: 0.6rem 0.7rem;
   }
 
