@@ -6,7 +6,7 @@
         <span class="card-sub">{{ radioTrack ? `${radioTrack.artist} — ${radioTrack.title}` : 'все релизы вперемешку' }}</span>
       </span>
       <span class="card-cover">
-        <img src="/static/mestnost_logo.webp" alt="" width="561" height="561" />
+        <img src="/static/mestnost_radio.webp" alt="" width="800" height="800" />
         <span class="card-time"><PlayerIcon name="shuffle" :size="18" /></span>
         <span class="card-play"><PlayerIcon :name="radioIcon" :size="26" /></span>
       </span>
