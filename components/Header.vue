@@ -72,6 +72,7 @@ export default {
     const mestnostMenu = [
       { label: 'Главная', to: '/' },
       { label: 'Местность', mobileLabel: 'О местности', to: '/about', class: 'cocomat-font' },
+      { label: 'Слушать', to: '/listen' },
       { label: 'Релизы', to: '/releases' },
       { label: 'Артисты', to: '/artists' },
       { label: 'События', to: '/events' },
@@ -143,6 +144,12 @@ export default {
     gap: 1rem;
     width: 100%;
   }
+
+  /* Scales with the window so the whole menu stays on one line */
+  #nav .desktop-menu a {
+    font-size: clamp(0.75rem, 1vw, 0.875rem);
+    letter-spacing: 0.06em;
+  }
 }
 
 .hamburger-btn {
@@ -207,8 +214,8 @@ export default {
   text-decoration: none;
   padding: 1rem 0.5rem;
   font-family: NotoSans, sans-serif;
-  font-size: 1.1rem;
-  letter-spacing: 0.15em;
+  font-size: 1rem;
+  letter-spacing: 0.06em;
   transition: all 0.3s ease;
 }
 

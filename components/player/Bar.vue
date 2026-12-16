@@ -96,20 +96,22 @@ function toggleMute() {
     setVolume(0)
   } else setVolume(volumeBeforeMute || 1)
 }
-const { reliefSite, reliefPath, isReliefRoute } = useRelief()
+const { reliefSite, isReliefRoute } = useRelief()
 const route = useRoute()
 const relief = computed(() => isReliefRoute(route.path))
 
 const progress = computed(() => (state.duration ? (state.currentTime / state.duration) * 100 : 0))
 
-// Release page of the playing track (on the other site it is an external link)
+// Release page of the playing track (on the other site it is an external link);
+// mixes live on the listen page
 const pageLink = computed(() => {
+  if (state.source === 'mixes') return reliefSite ? null : { to: '/listen', external: false }
   const dir = current.value?.releaseId
   const slug = dir && pageSlugOf(dir)
   if (!slug) return null
-  if (isReliefDir(dir)) return { to: reliefPath(`/releases/${slug}`), external: false }
-  if (reliefSite) return { to: `https://mestnostrecords.com/releases/${slug}`, external: true }
-  return { to: `/releases/${slug}`, external: false }
+  const path = `/releases/${slug}`
+  if (isReliefDir(dir) === reliefSite) return { to: path, external: false }
+  return { to: `https://${reliefSite ? '' : 'relief.'}mestnostrecords.com${path}`, external: true }
 })
 
 // Click or drag along the progress line

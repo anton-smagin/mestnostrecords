@@ -1,6 +1,6 @@
 // The streaming catalog: manifest.json in the Selectel bucket lists every
 // release (dir, artist, album, cover, tracks). Framework-free, so a future
-// app or shuffle radio can reuse it.
+// app can reuse it.
 
 // Release page slug (last part of its URL) → release dir in the bucket
 export const pageStreams = {
@@ -98,12 +98,28 @@ export function createCatalog(baseUrl) {
     return release ? { ...release, coverUrl: release.cover ? url(release.cover) : null, tracks: toTracks(release) } : null
   }
 
-  return { load, getRelease, toTracks, url }
+  // Every track of every release in random order (shuffle radio). Singles that
+  // are also on an album are kept once.
+  async function getShuffled() {
+    const seen = new Set()
+    const tracks = (await load()).flatMap(toTracks).filter(t => {
+      const key = `${t.artist}|${t.title}`.toLowerCase()
+      return !seen.has(key) && seen.add(key)
+    })
+    for (let i = tracks.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1))
+      ;[tracks[i], tracks[j]] = [tracks[j], tracks[i]]
+    }
+    return tracks
+  }
+
+  return { load, getRelease, getShuffled, toTracks, url }
 }
 
 export function formatTime(sec) {
   if (!isFinite(sec) || sec < 0) sec = 0
-  const m = Math.floor(sec / 60)
-  const s = Math.floor(sec % 60)
-  return `${m}:${String(s).padStart(2, '0')}`
+  const h = Math.floor(sec / 3600)
+  const m = Math.floor((sec % 3600) / 60)
+  const s = String(Math.floor(sec % 60)).padStart(2, '0')
+  return h ? `${h}:${String(m).padStart(2, '0')}:${s}` : `${m}:${s}`
 }

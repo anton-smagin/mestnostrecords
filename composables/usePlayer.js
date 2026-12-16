@@ -1,6 +1,7 @@
 import { reactive, computed } from 'vue'
 import { createPlayer } from '~/player/engine'
 import { createCatalog } from '~/player/catalog'
+import { mixTracks } from '~/player/mixes'
 
 // One player for the whole site. It lives outside the pages (the bar is in
 // app.vue), so music keeps playing while you move between pages.
@@ -9,6 +10,8 @@ const STORAGE_KEY = 'mestnost-player'
 const VOLUME_KEY = 'mestnost-player-volume'
 
 const state = reactive({
+  // What the queue is: 'release', 'mixes' or 'radio' (all releases shuffled)
+  source: 'release',
   queue: [],
   index: -1,
   playing: false,
@@ -30,7 +33,7 @@ function save(s) {
   try {
     const t = s.queue[s.index]
     if (!t) localStorage.removeItem(STORAGE_KEY)
-    else localStorage.setItem(STORAGE_KEY, JSON.stringify({ dir: t.releaseId, index: s.index, time: s.currentTime }))
+    else localStorage.setItem(STORAGE_KEY, JSON.stringify({ source: s.source, dir: t.releaseId, n: t.n, index: s.index, time: s.currentTime }))
   } catch (e) {}
 }
 
@@ -93,28 +96,61 @@ async function restore() {
   } catch (e) {}
   if (!saved?.dir) return
   try {
-    const release = await catalog.getRelease(saved.dir)
-    if (release && !state.queue.length) {
-      player.playQueue(release.tracks, Math.min(saved.index || 0, release.tracks.length - 1), {
-        autoplay: false,
-        startAt: saved.time || 0,
-      })
-    }
+    const source = saved.source || 'release'
+    const { tracks, index } = await savedQueue({ ...saved, source })
+    if (!tracks?.[index] || state.queue.length) return
+    state.source = source
+    player.playQueue(tracks, index, { autoplay: false, startAt: saved.time || 0 })
   } catch (e) {}
+}
+
+async function savedQueue({ source, dir, n, index }) {
+  if (source === 'mixes') {
+    const tracks = mixTracks(catalog.url)
+    return { tracks, index: tracks.findIndex(t => t.releaseId === dir) }
+  }
+  if (source === 'radio') {
+    // A new shuffle that starts with the saved track
+    const tracks = await catalog.getShuffled()
+    const i = tracks.findIndex(t => t.releaseId === dir && t.n === n)
+    if (i > 0) tracks.unshift(...tracks.splice(i, 1))
+    return { tracks, index: i < 0 ? -1 : 0 }
+  }
+  const tracks = (await catalog.getRelease(dir))?.tracks
+  return { tracks, index: Math.min(index || 0, (tracks?.length || 0) - 1) }
 }
 
 export function usePlayer() {
   init()
 
   const current = computed(() => state.queue[state.index] || null)
-  const isReleaseActive = dir => current.value?.releaseId === dir
+  const isReleaseActive = dir => state.source === 'release' && current.value?.releaseId === dir
+  const isRadioActive = computed(() => state.source === 'radio' && Boolean(current.value))
+  const isMixActive = slug => state.source === 'mixes' && current.value?.releaseId === `mixes/${slug}`
 
   async function playRelease(dir, index = 0) {
     init()
     if (isReleaseActive(dir) && index === state.index) return player.toggle()
     if (isReleaseActive(dir)) return player.load(index)
     const release = await catalog.getRelease(dir)
-    if (release) player.playQueue(release.tracks, index)
+    if (release) start('release', release.tracks, index)
+  }
+
+  function start(source, tracks, index) {
+    state.source = source
+    player.playQueue(tracks, index)
+  }
+
+  // Shuffle radio over all releases
+  async function playRadio() {
+    if (isRadioActive.value) return player.toggle()
+    start('radio', await catalog.getShuffled(), 0)
+  }
+
+  function playMix(slug) {
+    if (isMixActive(slug)) return player.toggle()
+    const tracks = mixTracks(catalog.url)
+    start('mixes', tracks, tracks.findIndex(t => t.releaseId === `mixes/${slug}`))
   }
 
   return {
@@ -122,6 +158,11 @@ export function usePlayer() {
     current,
     isReleaseActive,
     playRelease,
+    isRadioActive,
+    playRadio,
+    isMixActive,
+    playMix,
+    preload: () => catalog.load(),
     getRelease: dir => (init(), catalog.getRelease(dir)),
     toggle: () => player?.toggle(),
     next: () => player?.next(),
