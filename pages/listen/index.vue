@@ -1,6 +1,6 @@
 <template>
   <div class="listen">
-    <button type="button" class="card radio" :class="{ active: radioTrack }" :aria-label="radioLabel" @click="startRadio">
+    <button type="button" class="card" :class="{ active: radioTrack }" :aria-label="radioLabel" @click="startRadio">
       <span class="card-head">
         <span class="card-title">Местность радио</span>
         <span class="card-sub">{{ radioTrack ? `${radioTrack.artist} — ${radioTrack.title}` : 'все релизы вперемешку' }}</span>
@@ -176,14 +176,12 @@ useSeoMeta({ title, ogTitle: title, description, ogDescription: description })
   transition: background-color 0.15s ease;
 }
 
-.card.active,
-.radio {
+.card.active {
   background: var(--accent);
   color: #111;
 }
 
-.card.active .card-play,
-.radio .card-play {
+.card.active .card-play {
   background: var(--accent);
 }
 
@@ -194,13 +192,9 @@ useSeoMeta({ title, ogTitle: title, description, ogDescription: description })
 
 /* Not on touch screens, where a tap would leave the hover stuck */
 @media (hover: hover) {
-  .card:not(.active):not(.radio):hover {
+  .card:not(.active):hover {
     background: #f5fafa;
     color: #111;
-  }
-
-  .radio:hover {
-    background: #a9bdb4;
   }
 }
 
