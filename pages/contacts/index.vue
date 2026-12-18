@@ -60,7 +60,7 @@
       </div>
     </div>
     <p class="text-white mt-5">
-      для демо и сотрудничества <a href="mailto:mestnostishere@gmail.com">mestnostishere@gmail.com</a>
+      для демо и сотрудничества <a href="mailto:demo@mestnostrecords.com">demo@mestnostrecords.com</a>
     </p>
   </div>
 </template>
