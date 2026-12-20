@@ -31,6 +31,20 @@
               <font-awesome-icon :icon="['fab', link.icon]" class="social-icon" />
             </a>
           </div>
+          <div v-if="streamingLinks.length" class="social-links streaming-links mt-3">
+            <a
+              v-for="link in streamingLinks"
+              :key="link.name"
+              :href="link.url"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="social-link text-white"
+              :title="link.name"
+              :aria-label="link.name"
+            >
+              <font-awesome-icon :icon="['fab', link.icon]" class="social-icon" />
+            </a>
+          </div>
         </div>
       </div>
     </div>
@@ -73,7 +87,7 @@ import { useReleases } from '~/composables/useReleases'
 export default {
   name: 'ArtistPage',
   setup() {
-    const { getArtistBySlug, getSocialLinks, getDisplayName, getArtistSlug } = useArtists()
+    const { getArtistBySlug, getSocialLinks, getStreamingLinks, getDisplayName, getArtistSlug } = useArtists()
     const { getReleasesByArtist } = useReleases()
     const route = useRoute()
     const config = useRuntimeConfig()
@@ -137,6 +151,7 @@ export default {
     return {
       getArtistBySlug,
       getSocialLinks,
+      getStreamingLinks,
       getDisplayName,
       getReleasesByArtist
     }
@@ -146,6 +161,7 @@ export default {
       artist: null,
       displayName: '',
       socialLinks: [],
+      streamingLinks: [],
       artistReleases: [],
       artistPhoto: null
     }
@@ -157,6 +173,7 @@ export default {
     if (this.artist) {
       this.displayName = this.getDisplayName(this.artist)
       this.socialLinks = this.getSocialLinks(this.artist)
+      this.streamingLinks = this.getStreamingLinks(this.artist)
       this.artistReleases = this.getReleasesByArtist(this.displayName)
       this.artistPhoto = this.findArtistPhoto()
     }
