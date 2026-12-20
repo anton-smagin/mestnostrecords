@@ -87,7 +87,7 @@ export default {
         {
           name: 'Yandex',
           icon: 'yandex',
-          link: 'https://music.yandex.ru/album/29901140'
+          link: 'https://music.yandex.ru/album/29877385'
         },
         {
           name: 'Vk',

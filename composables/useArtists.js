@@ -82,6 +82,12 @@ function generateSlug(name) {
     .replace(/^-|-$/g, '')
 }
 
+const STREAMING_PLATFORMS = [
+  { field: 'spotify', icon: 'spotify', name: 'Spotify' },
+  { field: 'apple_music', icon: 'apple', name: 'Apple Music' },
+  { field: 'yandex_music', icon: 'yandex', name: 'Яндекс Музыка' }
+]
+
 function normalizeForComparison(name) {
   return name
     .toLowerCase()
@@ -125,7 +131,7 @@ export function useArtists() {
     const artist = getArtistByName(artistName)
     if (!artist) return false
 
-    const socialFields = ['insta', 'vk', 'tg', 'soundcloud', 'bandcamp']
+    const socialFields = ['insta', 'vk', 'tg', 'soundcloud', 'bandcamp', ...STREAMING_PLATFORMS.map(p => p.field)]
     return socialFields.some(field => {
       const value = artist[field]
       return value && value !== '' && value !== '—'
@@ -162,6 +168,22 @@ export function useArtists() {
     return links
   }
 
+  // Artist profiles on streaming services (Spotify, Apple Music, Yandex Music)
+  function getStreamingLinks(artist) {
+    if (!artist) return []
+
+    return STREAMING_PLATFORMS
+      .filter(platform => {
+        const value = artist[platform.field]
+        return value && value !== '—'
+      })
+      .map(platform => ({
+        url: artist[platform.field],
+        icon: platform.icon,
+        name: platform.name
+      }))
+  }
+
   function getArtistSlug(artistName) {
     const artist = getArtistByName(artistName)
     if (artist) {
@@ -186,6 +208,7 @@ export function useArtists() {
     getArtistByName,
     hasSocialMedia,
     getSocialLinks,
+    getStreamingLinks,
     getArtistSlug,
     getDisplayName,
     getAllArtists,
