@@ -115,7 +115,7 @@ export default {
         {
           name: 'Yandex',
           icon: 'yandex',
-          link: 'https://music.yandex.ru/album/13856322',
+          link: 'https://music.yandex.ru/album/24095068',
         },
       ],
     }
