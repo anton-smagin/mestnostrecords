@@ -1,6 +1,7 @@
 // DJ mixes from the label's residency on HKCR (Hong Kong Community Radio),
 // newest first. Styles are the hashtags from the show info. Audio: <bucket>/mixes/<slug>.mp3, cover: /static/mixes/<slug>.jpg.
 export const mixes = [
+  { slug: 'ambidextrous', artist: 'Ambidextrous', duration: 3593 },
   { slug: 'ahulijing', artist: 'Ahulijing', duration: 4401 },
   { slug: 'kisser', artist: 'Kisser', styles: 'rap', duration: 3662 },
   { slug: 'vseslav', artist: 'ВСЕСЛАВЪ', styles: 'ambient, new age', duration: 3603 },
