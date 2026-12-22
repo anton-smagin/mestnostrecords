@@ -18,11 +18,11 @@
       type="button"
       class="card"
       :class="{ active: isActive(mix) }"
-      :aria-label="`${isActive(mix) && state.playing ? 'Пауза' : 'Играть'}: ${mix.artist}`"
+      :aria-label="`${isActive(mix) && state.playing ? 'Пауза' : 'Играть'}: ${mix.title}`"
       @click="playMix(mix.slug)"
     >
       <span class="card-head">
-        <span class="card-title">{{ mix.artist }}</span>
+        <span class="card-title">{{ mix.title }}</span>
         <span v-if="mix.styles" class="card-sub">{{ mix.styles }}</span>
       </span>
       <span class="card-cover">
@@ -125,6 +125,11 @@ useSeoMeta({ title, ogTitle: title, description, ogDescription: description })
 .card-title {
   font-size: 1.1rem;
   font-weight: bold;
+  /* Long names such as "Anderdog, Dessin Bizarre @ HKCR" wrap instead of being cut */
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  white-space: normal;
 }
 
 .card-sub {
