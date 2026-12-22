@@ -18,11 +18,11 @@
       type="button"
       class="card"
       :class="{ active: isActive(mix) }"
-      :aria-label="`${isActive(mix) && state.playing ? 'Пауза' : 'Играть'}: ${mix.artist}`"
+      :aria-label="`${isActive(mix) && state.playing ? 'Пауза' : 'Играть'}: ${mix.title}`"
       @click="playMix(mix.slug)"
     >
       <span class="card-head">
-        <span class="card-title">{{ mix.artist }} @ HKCR</span>
+        <span class="card-title">{{ mix.title }}</span>
         <span v-if="mix.styles" class="card-sub">{{ mix.styles }}</span>
       </span>
       <span class="card-cover">
