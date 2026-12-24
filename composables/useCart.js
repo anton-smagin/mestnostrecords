@@ -32,11 +32,17 @@ export function useCart() {
 
   const subtotal = computed(() => state.items.reduce((sum, item) => sum + priceOf(item), 0))
 
-  // 3 cassettes for 3000 ₽: only items at the regular 1500 ₽ count toward it
+  // 3 items for 3000 ₽: every item (cassette or CD) in a full group of three
+  // costs 1000 ₽. The most expensive items go into the groups first.
+  const BUNDLE_SIZE = 3
+  const BUNDLE_ITEM_PRICE = 1000
   const total = computed(() => {
-    const regular = state.items.filter(item => priceOf(item) === 1500).length
-    const bundlesOf3 = Math.floor(regular / 3)
-    return subtotal.value - bundlesOf3 * (3 * 1500 - 3000)
+    const prices = state.items.map(priceOf).sort((a, b) => b - a)
+    const bundled = Math.floor(prices.length / BUNDLE_SIZE) * BUNDLE_SIZE
+    return prices.reduce(
+      (sum, price, i) => sum + (i < bundled ? Math.min(price, BUNDLE_ITEM_PRICE) : price),
+      0
+    )
   })
 
   const discount = computed(() => subtotal.value - total.value)

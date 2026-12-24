@@ -20,7 +20,7 @@
               <span>{{ subtotal }} ₽</span>
             </div>
             <div v-if="discount > 0" class="summary-row discount-row">
-              <span>Скидка (3 кассеты = 3000 ₽)</span>
+              <span>Скидка (3 релиза = 3000 ₽)</span>
               <span>-{{ discount }} ₽</span>
             </div>
             <div class="summary-row total-row">
