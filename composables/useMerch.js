@@ -5,8 +5,8 @@
 // label: 'relief' for Relief releases; Mestnost items leave it out.
 // albumLink: the release page on its own label's site ('/releases/<slug>').
 // imageUrl: photo; cassettes without it use /static/<cassetteId>_cassette_2.webp.
-// numericPrice: price used by the cart (default 1500, which counts toward
-// the "3 cassettes = 3000 ₽" deal).
+// numericPrice: price used by the cart (default 1500). Any 3 cart items
+// (cassettes and CDs) cost 3000 ₽ together.
 const merchItems = [
   {
     id: 'relief-001',
